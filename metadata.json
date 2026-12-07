@@ -1,0 +1,8 @@
+{
+  "name": "SafeZam",
+  "description": "UI/UX design system, low-fidelity wireframes, high-fidelity Android screens, realistic mockups, and interactive prototype for SafeZam — Drug Abuse Prevention and Awareness App for Zamfara State, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

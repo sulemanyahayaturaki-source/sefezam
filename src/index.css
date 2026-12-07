@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-zam-900: #06351F;
+  --color-zam-800: #094A2C;
+  --color-zam-700: #0F6E42;
+  --color-zam-600: #158450;
+  --color-zam-500: #1FA063;
+  --color-zam-100: #E4F3EA;
+  --color-zam-50: #F1F8F4;
+
+  --color-ink-900: #102018;
+  --color-ink-700: #2C4035;
+  --color-ink-500: #55695E;
+  --color-ink-400: #7B8E83;
+
+  --color-canvas: #F5F8F6;
+  --color-line: #DCE5DF;
+}
+
+@layer base {
+  html {
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Subtle scrollbar inside simulated Android viewport */
+.phone-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle studio dot/grid background for wireframe & flow map canvases */
+.studio-grid-bg {
+  background-image: radial-gradient(#CBD6CF 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.wireframe-cross {
+  background-image:
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), #94A39B calc(50% - 0.75px), #94A39B calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to top right, transparent calc(50% - 0.75px), #94A39B calc(50% - 0.75px), #94A39B calc(50% + 0.75px), transparent calc(50% + 0.75px));
+}
+
+@keyframes hotspot-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 110, 66, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(15, 110, 66, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 110, 66, 0);
+  }
+}
+
+.hotspot-outline {
+  outline: 2px solid #0F6E42;
+  outline-offset: 2px;
+  animation: hotspot-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hotspot-outline {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
